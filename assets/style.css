@@ -192,6 +192,24 @@ html[lang="ar"] .verse cite { letter-spacing: 0; text-transform: none; font-size
 .life p { margin: 0 0 16px; }
 .life p:last-child { margin-bottom: 0; }
 
+/* Photos in His life: framed like old prints, never cropped */
+.life-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 32px 0 0;
+}
+.print {
+  background: var(--card);
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(47, 42, 37, 0.05), 0 12px 28px -14px rgba(47, 42, 37, 0.28);
+}
+.print.wide { grid-column: 1 / -1; }
+.print img { display: block; width: 100%; height: auto; border-radius: 2px; background: var(--tint); }
+.print:not(.wide) img { aspect-ratio: 0.63; object-fit: cover; }
+
 /* Family */
 .family { margin: 0; text-align: center; }
 .family dt {
