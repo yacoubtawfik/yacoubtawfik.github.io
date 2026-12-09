@@ -227,3 +227,12 @@ footer a { color: var(--accent-ink); }
 
 .center { text-align: center; }
 h2, .name, .where, .when, .verse p, .saying .main, .family dd, .thanks p, .programme li { text-wrap: balance; }
+
+/* Song page */
+.lang.split { justify-content: space-between; gap: 12px; }
+.song-head { padding-top: 34px; }
+.song-title { font-size: clamp(38px, 10vw, 50px); }
+.player { margin: 30px 0 0; }
+.player video { width: 100%; aspect-ratio: 16 / 9; display: block; border-radius: 16px; background: #1f1c19; }
+.player figcaption { text-align: center; font-size: 16px; color: var(--soft); margin-top: 12px; }
+.credit { font-size: 14px; line-height: 1.6; margin: 0 0 14px; }
