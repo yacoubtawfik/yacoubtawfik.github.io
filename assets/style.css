@@ -228,9 +228,4 @@ footer a { color: var(--accent-ink); }
 .center { text-align: center; }
 h2, .name, .where, .when, .verse p, .saying .main, .family dd, .thanks p, .programme li { text-wrap: balance; }
 
-/* Song page */
-.lang.split { justify-content: space-between; gap: 12px; }
-.song-head { padding-top: 34px; }
-.song-title { font-size: clamp(38px, 10vw, 50px); }
-.song-note { text-align: center; font-size: 17px; line-height: 1.6; color: var(--soft); margin: 8px auto 0; max-width: 30em; text-wrap: balance; }
 .bible-note { font-size: 14px; line-height: 1.6; margin: 0 auto 16px; max-width: 30em; text-wrap: balance; }
