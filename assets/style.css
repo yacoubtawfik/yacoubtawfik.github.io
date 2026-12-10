@@ -247,3 +247,10 @@ footer a { color: var(--accent-ink); }
 h2, .name, .where, .when, .verse p, .saying .main, .family dd, .thanks p, .programme li { text-wrap: balance; }
 
 .bible-note { font-size: 14px; line-height: 1.6; margin: 0 auto 16px; max-width: 30em; text-wrap: balance; }
+
+/* Family photos: the same sepia prints as the booklet, never cropped.
+   The two photos in the row share one height (each grows in proportion to its width-to-height ratio). */
+.family-photos { display: grid; gap: 14px; margin: 32px 0 0; }
+.family-photos .row { display: flex; gap: 14px; align-items: flex-start; }
+.family-photos .row .print { flex: var(--r) 1 0; min-width: 0; }
+.family-photos .print img { aspect-ratio: auto; object-fit: fill; }
