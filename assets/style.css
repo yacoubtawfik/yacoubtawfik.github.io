@@ -254,3 +254,7 @@ h2, .name, .where, .when, .verse p, .saying .main, .family dd, .thanks p, .progr
 .family-photos .row { display: flex; gap: 14px; align-items: flex-start; }
 .family-photos .row .print { flex: var(--r) 1 0; min-width: 0; }
 .family-photos .print img { aspect-ratio: auto; object-fit: fill; }
+
+/* Small "Photo album" link at the bottom of each page (the album is at /en/photos/ and /ar/photos/) */
+.album-link { margin: 0 0 14px; }
+.album-link a { display: inline-block; padding: 10px 6px; font-size: 18px; color: var(--accent-ink); }
