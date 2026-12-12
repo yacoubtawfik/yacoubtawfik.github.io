@@ -40,3 +40,29 @@
 .sprig.l { left: max(0px, calc(50% - 200px)); }
 .sprig.r { right: max(0px, calc(50% - 200px)); transform: scaleX(-1); }
 @media (max-width: 339px) { .sprig { display: none; } }
+
+/* Small "Photo album" link at the bottom of each page */
+.album-link { margin: 0 0 14px; }
+.album-link a { display: inline-block; padding: 10px 6px; font-size: 18px; color: var(--accent-ink); }
+
+/* Photo album page: every photo whole (never cropped), two columns on a phone */
+.album-page { max-width: 1000px; }
+.album-nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0 0; }
+.album-nav a {
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--accent-ink);
+  text-decoration: none;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 7px 18px;
+}
+.album-nav a:active { background: var(--tint); }
+.album-head { text-align: center; padding: 30px 0 26px; }
+.album-head .name { font-size: clamp(38px, 10vw, 50px); }
+.album-grid { columns: 2; column-gap: 10px; }
+@media (min-width: 720px) { .album-grid { columns: 3; column-gap: 14px; } }
+.album-grid a { display: block; break-inside: avoid; margin: 0 0 10px; }
+@media (min-width: 720px) { .album-grid a { margin-bottom: 14px; } }
+.album-grid img { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--tint); }
+.album-page footer { margin-top: 40px; }
