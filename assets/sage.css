@@ -62,7 +62,23 @@
 .album-head .name { font-size: clamp(38px, 10vw, 50px); }
 .album-grid { columns: 2; column-gap: 10px; }
 @media (min-width: 720px) { .album-grid { columns: 3; column-gap: 14px; } }
-.album-grid a { display: block; break-inside: avoid; margin: 0 0 10px; }
-@media (min-width: 720px) { .album-grid a { margin-bottom: 14px; } }
-.album-grid img { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--tint); }
+.album-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: var(--tint);
+  break-inside: avoid;
+  margin: 0 0 10px;
+  /* Photos can't be tapped, long-pressed, dragged or right-clicked to save (Sam, 13 Dec) */
+  pointer-events: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+@media (min-width: 720px) { .album-grid img { margin-bottom: 14px; } }
+.album-grid { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+/* No pinch or double-tap zoom on the album page */
+.no-zoom, .no-zoom body { touch-action: pan-x pan-y; }
 .album-page footer { margin-top: 40px; }
