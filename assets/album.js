@@ -115,3 +115,109 @@
   viewer.addEventListener("contextmenu", stop);
   viewer.addEventListener("dragstart", stop);
 })();
+
+// Music on the album page (Sam, 13 Dec): Schumann, "Träumerei" (Musopen, public domain), on a loop.
+// Phones and most browsers only allow sound after the visitor touches the page, so it starts on the
+// first tap anywhere (for example opening a photo), or at once where the browser allows it.
+// Play/pause and stop sit above "Yacoub Tawfik"; the speaker button in the photo viewer pauses it too.
+// If the visitor pauses or stops it, it stays off for the rest of the visit (English and Arabic pages).
+// It pauses while the page is hidden (another app, or the phone locked) and carries on when they come back.
+(function () {
+  var box = document.querySelector(".music");
+  var audio = box && box.querySelector(".music-audio");
+  if (!audio) return;
+  var playBtn = box.querySelector(".music-play");
+  var stopBtn = box.querySelector(".music-stop");
+  var viewBtn = document.querySelector(".viewer-music");
+  var KEY = "albumMusic";
+  var saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch (e) {}
+  var stopped = saved.state === "stopped";
+  var off = stopped || saved.state === "paused";  // the visitor turned it off this visit
+  var hiddenPause = false;
+
+  if (saved.t && !stopped) {
+    audio.addEventListener("loadedmetadata", function () {
+      if (saved.t < audio.duration) audio.currentTime = saved.t;
+    }, { once: true });
+  }
+
+  function render() {
+    var playing = !audio.paused;
+    var label = playing ? box.getAttribute("data-pause") : box.getAttribute("data-play");
+    box.classList.toggle("is-playing", playing);
+    playBtn.setAttribute("aria-label", label);
+    if (viewBtn) {
+      viewBtn.classList.toggle("is-playing", playing);
+      viewBtn.setAttribute("aria-label", label);
+    }
+  }
+
+  function save() {
+    var state = (!audio.paused || hiddenPause) ? "playing" : stopped ? "stopped" : off ? "paused" : "";
+    try { sessionStorage.setItem(KEY, JSON.stringify({ state: state, t: stopped ? 0 : audio.currentTime })); } catch (e) {}
+  }
+
+  // Start on the first tap or key press anywhere, except on the music buttons (they do their own thing)
+  // and on links (Back, English/Arabic), which leave the page.
+  var firstEvents = ["pointerdown", "touchend", "click", "keydown"];
+  function onFirst(e) {
+    if (off || !audio.paused) return;
+    if (e.target && e.target.closest && e.target.closest(".music, .viewer-music, a")) return;
+    play();
+  }
+  function listen() {
+    firstEvents.forEach(function (t) { document.addEventListener(t, onFirst, true); });
+  }
+
+  function play() {
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () { if (!off) listen(); });  // not allowed yet: wait for a tap
+  }
+
+  function stopListening() {
+    firstEvents.forEach(function (t) { document.removeEventListener(t, onFirst, true); });
+  }
+
+  audio.addEventListener("play", function () { stopListening(); render(); });
+  audio.addEventListener("pause", render);
+
+  function toggle() {
+    if (audio.paused) { off = false; stopped = false; play(); }
+    else { off = true; audio.pause(); }
+    save();
+  }
+  playBtn.addEventListener("click", toggle);
+  if (viewBtn) viewBtn.addEventListener("click", toggle);
+  stopBtn.addEventListener("click", function () {
+    off = true;
+    stopped = true;
+    audio.pause();
+    if (audio.readyState) audio.currentTime = 0;
+    save();
+    render();
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      if (!audio.paused) { hiddenPause = true; audio.pause(); }
+    } else if (hiddenPause) {
+      hiddenPause = false;
+      play();
+    }
+  });
+  window.addEventListener("pagehide", save);
+  window.addEventListener("pageshow", render);
+
+  if ("mediaSession" in navigator && window.MediaMetadata) {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: "Träumerei", artist: "Robert Schumann", album: box.getAttribute("data-album")
+    });
+  }
+
+  render();
+  if (!off) {
+    listen();
+    play();  // works straight away only where the browser allows sound without a tap
+  }
+})();

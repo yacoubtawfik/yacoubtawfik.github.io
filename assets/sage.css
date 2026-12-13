@@ -115,7 +115,7 @@
   justify-content: space-between;
   padding: 10px max(12px, env(safe-area-inset-left)) 10px max(12px, env(safe-area-inset-right));
 }
-.viewer-top { justify-content: flex-end; padding-top: max(10px, env(safe-area-inset-top)); }
+.viewer-top { padding-top: max(10px, env(safe-area-inset-top)); }
 .viewer-bar { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
 .viewer-stage { flex: 1; min-height: 0; position: relative; }
 .viewer-img {
@@ -148,3 +148,41 @@
 [dir="rtl"] .viewer-bar svg { transform: scaleX(-1); }
 .viewer-count { margin: 0; font-size: 17px; line-height: 1; color: #eef3ec; font-variant-numeric: tabular-nums; }
 .album-page footer { margin-top: 40px; }
+
+/* Music on the album page, just above "Yacoub Tawfik" (Sam, 13 Dec): play/pause and stop */
+.music {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding-block: 4px;
+  padding-inline: 4px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  max-width: 100%;
+}
+.music-btn {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.music-btn svg { width: 18px; height: 18px; display: block; }
+.music-btn:active { background: var(--soft); }
+.music-btn:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 2px; }
+.music-title { font-family: "EB Garamond", Georgia, "Times New Roman", serif; font-size: 15px; line-height: 1.25; color: var(--ink); text-align: start; }
+.music-title small { display: block; font-size: 12.5px; line-height: 1.2; color: var(--soft); }
+.music .icon-pause, .music.is-playing .icon-play,
+.viewer-music .icon-pause, .viewer-music.is-playing .icon-play { display: none; }
+.music.is-playing .icon-pause, .viewer-music.is-playing .icon-pause { display: block; }
+

@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Naskh+Arabic:wght@400;500&display=swap">
   <link rel="stylesheet" href="../../assets/style.css?v=4">
-  <link rel="stylesheet" href="../../assets/sage.css?v=4">
+  <link rel="stylesheet" href="../../assets/sage.css?v=5">
 </head>
 <body class="album-body">
 <main class="page album-page">
@@ -22,6 +22,12 @@
   </nav>
 
   <header class="album-head">
+    <div class="music" role="group" aria-label="Music" data-play="Play music" data-pause="Pause music" data-album="Yacoub Tawfik">
+      <button type="button" class="music-btn music-play" aria-label="Play music"><svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></svg></button>
+      <button type="button" class="music-btn music-stop" aria-label="Stop music"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></svg></button>
+      <span class="music-title" lang="de" dir="ltr">Schumann · Träumerei<small>Musopen</small></span>
+      <audio class="music-audio" src="../../assets/music/traumerei.mp3" loop preload="none"></audio>
+    </div>
     <p class="eyebrow">Yacoub Tawfik</p>
     <h1 class="name">Photo album</h1>
   </header>
@@ -218,6 +224,7 @@
 
 <div class="viewer" role="dialog" aria-modal="true" aria-label="Photo album" data-total="181" hidden>
   <div class="viewer-top">
+    <button type="button" class="viewer-btn viewer-music" aria-label="Play music"><svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.3 6.8a7.5 7.5 0 0 1 0 10.4"/></svg><svg class="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
     <button type="button" class="viewer-btn viewer-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="viewer-stage"><img class="viewer-img" alt="" draggable="false"></div>
@@ -227,6 +234,6 @@
     <button type="button" class="viewer-btn viewer-next" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 </div>
-<script src="../../assets/album.js?v=1"></script>
+<script src="../../assets/album.js?v=2"></script>
 </body>
 </html>
